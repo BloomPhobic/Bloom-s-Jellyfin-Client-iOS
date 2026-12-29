@@ -45,33 +45,6 @@ struct ExternalSubtitle {
     }
 }
 
-/// The player UI talks to this protocol, so the engine (mpv today, possibly AVPlayer as a fallback)
-/// can be swapped without touching the UI.
-@MainActor
-protocol PlaybackEngine: AnyObject {
-    var isPaused: Bool { get }
-    var isBuffering: Bool { get }
-    var position: Double { get }
-    var duration: Double { get }
-    var audioTracks: [MediaTrack] { get }
-    var subtitleTracks: [MediaTrack] { get }
-    /// Playback reached the end of the file (the player stays on the last frame).
-    var isAtEnd: Bool { get }
-    var subtitleDelay: Double { get }
-
-    func togglePause()
-    func seek(to seconds: Double)
-    func seek(by seconds: Double)
-    func selectAudio(_ id: Int)
-    /// Pass nil to turn subtitles off.
-    func selectSubtitle(_ id: Int?)
-    /// Replaces the current file, starting at `startSeconds`.
-    func load(url: URL, startSeconds: Double)
-    func applySubtitleStyle()
-    func setSubtitleDelay(_ seconds: Double)
-    func stop()
-}
-
 enum PlayerSettings {
     static let hdrPassthroughKey = "player.hdrPassthrough"
     static let hardwareDecodingKey = "player.hardwareDecoding"
