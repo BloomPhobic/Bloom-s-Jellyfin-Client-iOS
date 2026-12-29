@@ -224,8 +224,10 @@ final class KeyboardState {
 
     private init() {
         let center = NotificationCenter.default
-        center.addObserver(forName: UIResponder.keyboardWillShowNotification, object: nil, queue: .main) { _ in
-            MainActor.assumeIsolated { self.isVisible = true }
+        center.addObserver(forName: UIResponder.keyboardWillShowNotification, object: nil, queue: .main) { note in
+            // Closing the player makes iOS announce a keyboard with no height, and never its hiding.
+            let frame = note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect
+            MainActor.assumeIsolated { self.isVisible = (frame?.height ?? 0) > 0 }
         }
         center.addObserver(forName: UIResponder.keyboardWillHideNotification, object: nil, queue: .main) { _ in
             MainActor.assumeIsolated { self.isVisible = false }

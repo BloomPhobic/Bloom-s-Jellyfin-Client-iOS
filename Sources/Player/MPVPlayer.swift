@@ -6,7 +6,7 @@ import UIKit
 /// mpv-backed playback engine. Owns the Metal layer mpv renders into.
 @MainActor
 @Observable
-final class MPVPlayer: PlaybackEngine {
+final class MPVPlayer {
     private(set) var isPaused = false
     private(set) var isBuffering = true
     private(set) var position: Double = 0
