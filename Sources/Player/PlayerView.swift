@@ -1111,6 +1111,7 @@ private struct SubtitleOptionsView: View {
                     Image(systemName: "checkmark")
                 }
             }
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
     }
